@@ -1,0 +1,242 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Student Performance & Data Science API",
+    "description": "RESTful API built with FastAPI and Pandas for student performance analysis, descriptive statistics, and outlier detection.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "General"
+        ],
+        "summary": "Home",
+        "description": "Welcome endpoint with API overview.",
+        "operationId": "home__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/students/summary": {
+      "get": {
+        "tags": [
+          "Dataset Analysis"
+        ],
+        "summary": "Get Dataset Summary",
+        "description": "Custom Action 1: Computes descriptive statistics from students.csv using Pandas.",
+        "operationId": "get_dataset_summary_students_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analyze/performance": {
+      "post": {
+        "tags": [
+          "Custom Actions"
+        ],
+        "summary": "Analyze Student Performance",
+        "description": "Custom Action 2: Calculates average, weakest subject, strongest subject, and grade.",
+        "operationId": "analyze_student_performance_analyze_performance_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentMarksInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analyze/outliers": {
+      "post": {
+        "tags": [
+          "Custom Actions"
+        ],
+        "summary": "Detect Outliers",
+        "description": "Custom Action 3: Detects statistical outliers using the Interquartile Range (IQR) method.",
+        "operationId": "detect_outliers_analyze_outliers_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutlierInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "OutlierInput": {
+        "properties": {
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "minItems": 4,
+            "title": "Values",
+            "example": [
+              72,
+              75,
+              78,
+              80,
+              82,
+              85,
+              25,
+              99
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "values"
+        ],
+        "title": "OutlierInput"
+      },
+      "StudentMarksInput": {
+        "properties": {
+          "student_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Student Name",
+            "example": "Alen Binoy"
+          },
+          "marks": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Marks",
+            "example": {
+              "Machine Learning": 92,
+              "Python": 88,
+              "Statistics": 74
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "student_name",
+          "marks"
+        ],
+        "title": "StudentMarksInput"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
